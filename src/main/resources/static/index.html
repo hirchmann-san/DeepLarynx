@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepLarynx</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-header">
+        <h1>DeepLarynx</h1>
+        <div class="user-panel">
+            <span class="user-label" id="currentUserName">Guest</span>
+            <button class="small-button" id="loginButton" type="button">Login</button>
+            <button class="small-button hidden" id="logoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section id="buildingView" class="view">
+            <div class="section-title">
+                <h2>Choose Building</h2>
+                <p>Select a building to view calendar or create a reservation.</p>
+            </div>
+            <div id="buildingGrid" class="building-grid"></div>
+        </section>
+
+        <section id="buildingMenuView" class="view hidden">
+            <button class="back-button" id="backToBuildingsButton">Back</button>
+            <div class="section-title">
+                <h2 id="selectedBuildingTitle">Building</h2>
+                <p>Choose what you want to do next.</p>
+            </div>
+            <div class="choice-grid">
+                <button class="choice-card" id="calendarButton">
+                    <span>Calendar</span>
+                </button>
+                <button class="choice-card" id="reservationButton">
+                    <span>Reservation</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="reservationView" class="view hidden">
+            <button class="back-button" id="backToMenuFromReservationButton">Back</button>
+            <div class="section-title">
+                <h2>Create Reservation</h2>
+                <p id="reservationBuildingName"></p>
+            </div>
+
+            <form id="reservationForm" class="panel-form">
+                <label>
+                    Floor
+                    <select id="floorSelect" required>
+                        <option value="">Select floor</option>
+                    </select>
+                </label>
+
+                <label>
+                    Room
+                    <select id="roomSelect" required disabled>
+                        <option value="">Select room</option>
+                    </select>
+                </label>
+
+                <label>
+                    User name
+                    <input id="userNameInput" type="text" placeholder="Login required" readonly required>
+                </label>
+
+                <div class="date-time-grid">
+                    <label>
+                        Date
+                        <input id="reservationDateInput" type="date" required>
+                    </label>
+
+                    <label>
+                        Start time
+                        <input id="startTimeInput" type="time" required>
+                    </label>
+
+                    <label>
+                        End time
+                        <input id="endTimeInput" type="time" required>
+                    </label>
+                </div>
+
+                <button class="primary-button" type="submit">Create Reservation</button>
+            </form>
+
+            <div id="reservationMessage" class="message hidden"></div>
+        </section>
+
+        <section id="calendarView" class="view hidden">
+            <button class="back-button" id="backToMenuFromCalendarButton">Back</button>
+            <div class="section-title">
+                <h2>Weekly Calendar</h2>
+                <p id="calendarBuildingName"></p>
+            </div>
+
+            <div class="calendar-shell">
+                <div class="calendar-toolbar">
+                    <span id="calendarWeekLabel">Current week</span>
+                </div>
+                <div id="weekCalendarGrid" class="week-calendar-grid"></div>
+                <div id="emptyCalendarMessage" class="calendar-empty-state hidden">
+                    <h3>No reservations this week</h3>
+                    <p>This building has a clear schedule for the current week.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="auth-modal">
+            <h2 id="authTitle">Login / Register</h2>
+            <p id="authSubtitle">Login or create an account to make reservations.</p>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="showLoginButton" type="button">Login</button>
+                <button class="auth-tab" id="showRegisterButton" type="button">Register</button>
+            </div>
+            <form id="authForm" class="auth-form">
+                <label id="authNameLabel">
+                    Name
+                    <input id="authNameInput" type="text" placeholder="Anna Kowalska" required>
+                </label>
+                <label>
+                    Email
+                    <input id="authEmailInput" type="email" placeholder="anna@example.com" required>
+                </label>
+                <label>
+                    Password
+                    <input id="authPasswordInput" type="password" placeholder="Minimum 4 characters" required>
+                </label>
+                <div id="authErrorMessage" class="message error hidden"></div>
+                <button class="primary-button" type="submit">Continue</button>
+                <button class="secondary-button" id="cancelAuthButton" type="button">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
